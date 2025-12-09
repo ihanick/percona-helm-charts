@@ -221,7 +221,7 @@ pxc:
   # serviceAccountName: percona-xtradb-cluster-operator-workload
 
 haproxy:
-  enabled: true
+  enabled: false
   size: 3
   image: percona/haproxy:2.8.15
   # imagePullPolicy: Always
@@ -395,11 +395,20 @@ haproxy:
   #   - 1001
 
 proxysql:
-  enabled: false
+  enabled: true
   size: 3
   image: percona/proxysql2:2.7.3
   # imagePullPolicy: Always
   imagePullSecrets: []
+#  scheduler:
+#    enabled: false
+#    writerIsAlsoReader: true
+#    checkTimeoutMilliseconds: 2000
+#    successThreshold: 1
+#    failureThreshold: 3
+#    pingTimeoutMilliseconds: 1000
+#    nodeCheckIntervalMilliseconds: 2000
+#    maxConnections: 1000
 #  configuration: |
 #    datadir="/var/lib/proxysql"
 #
